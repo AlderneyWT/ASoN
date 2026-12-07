@@ -1,0 +1,36 @@
+# Code only: keep data, outputs and local files out of git
+
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Data and output folders
+data/
+raw/
+out/
+300_outputs/
+favourable status/
+
+# Data and output files
+*.csv
+*.xlsx
+*.xls
+*.rds
+*.RData
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.tif
+*.png
+*.pdf
+*.docx
+*.html
+
+# Fonts (Adelle is a licensed font)
+*.otf
+*.ttf
