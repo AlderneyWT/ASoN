@@ -1,11 +1,11 @@
 # Seabird status and PVA
 
-`seabird_pva.R` assesses each monitored seabird population on Alderney. It works out favourable status from the count trend, runs a population viability analysis (PVA) for the chance of a 30% or greater decline, sets the Limit of Acceptable Change (LAC), and draws the status chart in Figure 5.
+`seabird_pva.R` assesses each monitored seabird population on Alderney. It works out favourable status from the count trend, runs a population viability analysis (PVA) for the chance of a 30% or greater decline, sets the Limit of Acceptable Change (LOAC), and draws the status chart in Figure 5.
 
 | Output | Report |
 |---|---|
 | `plots/seabird_status_chart.png` - annual % change and 95% CI for each population, coloured by favourable status | Figure 5 |
-| `pva_summary.csv` - one row per population and scenario, with the trend, status, PVA and LAC results. `Headline` marks the row used in the report | |
+| `pva_summary.csv` - one row per population and scenario, with the trend, status, PVA and LOAC results. `Headline` marks the row used in the report | |
 | `pva_all_curves.csv` - chance of a 30% decline by years ahead | |
 | `pva_params_used.csv` - every parameter used | |
 | `plots/` - decline probability plot for each population | |
@@ -90,7 +90,7 @@ This is worked out exactly at 10 years and over the assessment window, which is 
 
 ### Limit of Acceptable Change
 
-The LAC follows IUCN VU A4 and uses the monitoring data only. It's breached if the counts have already fallen 30% or more over the window, or if the trend projects a 30% decline even at the upper end of its CI. It's a possible breach if only the central trend projects it. Otherwise it's not breached.
+The LOAC follows IUCN VU A4 and uses the monitoring data only. It's breached if the counts have already fallen 30% or more over the window, or if the trend projects a 30% decline even at the upper end of its CI. It's a possible breach if only the central trend projects it. Otherwise it's not breached.
 
 ## Caveats
 

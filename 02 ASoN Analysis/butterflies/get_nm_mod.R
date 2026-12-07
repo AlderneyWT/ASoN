@@ -1,5 +1,5 @@
-# get_nm_mod(): modified version of rbms::get_nm(). Works on all years at
-# once rather than one year, and calls fit_gam_mod() for the GAM.
+# get_nm_mod(): Matt Lewis's modified version of rbms::get_nm(). Works on all
+# years at once rather than one year, and calls fit_gam_mod() for the GAM.
 get_nm_mod <-
   function (#y,
     ts_season_count, MinVisit, MinOccur, MinNbrSite,

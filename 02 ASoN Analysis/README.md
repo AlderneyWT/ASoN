@@ -1,6 +1,6 @@
 # Alderney State of Nature 2026
 
-R code behind the *Alderney State of Nature 2026* report by Alderney Wildlife Trust (AWT). It covers the favourable status and Limit of Acceptable Change (LAC) assessments for seabirds, butterflies, moths and Grey Seals, and the charts for the rest of the report.
+R code behind the *Alderney State of Nature 2026* report by Alderney Wildlife Trust (AWT). It covers the favourable status and Limit of Acceptable Change (LOAC) assessments for seabirds, butterflies, moths and Grey Seals, and the charts for the rest of the report.
 
 This is code only. No survey data or outputs are included (see [Data](#data)).
 
@@ -8,7 +8,7 @@ This is code only. No survey data or outputs are included (see [Data](#data)).
 
 | Folder | Analysis | Method | Report |
 |---|---|---|---|
-| [`seabirds/`](seabirds/) | Status and population viability analysis (PVA) for all assessed seabird and waterbird populations | Negative binomial GLM count trend for favourable status, and a stochastic count-based PVA for the chance of a 30% or greater decline over 3 generations (LAC) | Figure 5 |
+| [`seabirds/`](seabirds/) | Status and population viability analysis (PVA) for all assessed seabird and waterbird populations | Negative binomial GLM count trend for favourable status, and a stochastic count-based PVA for the chance of a 30% or greater decline over 3 generations (LOAC) | Figure 5 |
 | [`seabirds/gannets/`](seabirds/gannets/) | Northern Gannet HPAI (avian influenza) impact and recovery time | Observed 2021-2023 change, and projected recovery to the 2021 count under three growth rates | Figure 6 |
 | [`seabirds/puffins/`](seabirds/puffins/) | Atlantic Puffin, how often a wreck could happen before a 30% decline becomes likely | Stage-structured stochastic projection with simulated wrecks | Figure 7 |
 | [`seabirds/curlew/`](seabirds/curlew/) | Eurasian Curlew wintering index (the waterbird row of Figure 5) | Phenology-corrected WeBS index and log-linear trend | Figure 5 |
@@ -43,7 +43,7 @@ Favourable status comes from the estimated annual rate of change and its 95% con
 
 ### Limit of Acceptable Change
 
-The LAC follows IUCN Red List criterion VU A4: a projected or suspected reduction of 30% or more over 10 years or 3 generations, whichever is longer.
+The LOAC follows IUCN Red List criterion VU A4: a projected or suspected reduction of 30% or more over 10 years or 3 generations, whichever is longer.
 
 The trend model differs between taxa (a count GLM and PVA for seabirds and seals, phenology-corrected abundance indices for butterflies, and TRIM for moths). Each folder's README explains its own method.
 
@@ -65,7 +65,7 @@ remotes::install_github("RetoSchmucki/rbms")
 
 ## Credits
 
-- The butterfly scripts use modified versions of functions from the [`rbms`](https://github.com/RetoSchmucki/rbms) package (Schmucki et al. 2016) and the UKBMS methods.
+- The butterfly analysis is based on code by Matt Lewis, adapted by Leah Smith. It uses Matt Lewis's modified versions of functions from the [`rbms`](https://github.com/RetoSchmucki/rbms) package (Schmucki et al. 2016) and the UKBMS methods.
 - The trend and indicator helpers used for butterflies and moths are based on the [BMS workshop material](https://butterfly-monitoring.github.io/bms_workshop/) and [BRCindicators](https://biologicalrecordscentre.github.io/BRCindicators/articles/vignette.html).
 - Seabird survival, age at first breeding and national breeding success values come from the Natural England Seabird PVA Tool lookup tables (Searle et al. 2019). Generation lengths are from Bird et al. (2020).
 

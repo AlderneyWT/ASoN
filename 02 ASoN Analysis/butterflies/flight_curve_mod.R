@@ -1,6 +1,6 @@
-# flight_curve_mod(): modified version of rbms::flight_curve(). Instead of
-# fitting each year separately, it passes all years to get_nm_mod() to fit
-# in one model.
+# flight_curve_mod(): Matt Lewis's modified version of rbms::flight_curve().
+# Instead of fitting each year separately, it passes all years to get_nm_mod()
+# to fit in one model.
 flight_curve_mod <-
 function (ts_season_count, NbrSample = 100, MinVisit = 3, MinOccur = 2,
           MinNbrSite = 1, MaxTrial = 3, GamFamily = "poisson", CompltSeason = TRUE,

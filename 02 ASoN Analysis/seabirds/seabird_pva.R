@@ -25,7 +25,7 @@ dir.create(plot_dir, showWarnings = FALSE, recursive = TRUE)
 # Settings ----
 
 # Last year of counts, used as the start of the projection and to set the
-# LAC reference year. Tied to the data rather than the run date.
+# LOAC reference year. Tied to the data rather than the run date.
 CURRENT_YEAR <- 2025
 
 # The count trend's 95% CI has to be this narrow (percentage points) before
@@ -304,7 +304,7 @@ slope_sigma2 <- function(cnt) {
 }
 
 
-# Status, projection and LAC ----
+# Status, projection and LOAC ----
 
 # 10 years or 3 generations, whichever is longer
 assessment_window <- function(gen_length) {
@@ -349,9 +349,9 @@ validate_demographic <- function(lambda_s, trend, max_ci_width = VALIDATION_MAX_
   "Validated"
 }
 
-# Observed part of the LAC: current N against the first count in the
+# Observed part of the LOAC: current N against the first count in the
 # assessment window, or the first count overall if the series is shorter
-lac_observed <- function(cnt, win_yrs, current_N) {
+loac_observed <- function(cnt, win_yrs, current_N) {
   target_yr <- CURRENT_YEAR - win_yrs
   in_win    <- cnt[cnt$Year >= target_yr, , drop = FALSE]
   truncated <- min(cnt$Year) > target_yr
@@ -360,25 +360,25 @@ lac_observed <- function(cnt, win_yrs, current_N) {
   list(
     breached = current_N <= 0.70 * ref_N,
     note = paste0(
-      "LAC window = ", win_yrs, " yr (ref yr target: ", target_yr, "); ",
+      "LOAC window = ", win_yrs, " yr (ref yr target: ", target_yr, "); ",
       if (truncated) paste0("window truncated, series starts ", ref_year, "; ") else "",
       "reference N=", ref_N, " (", ref_year, "); current N=", current_N)
   )
 }
 
-# LAC (IUCN VU A4, a 30% decline over 10 years or 3 generations) from the
+# LOAC (IUCN VU A4, a 30% decline over 10 years or 3 generations) from the
 # monitoring data, using (1 + trend)^T - 1 over the window:
 #   Breached        - observed decline of 30%+, or projected even at the
 #                     upper end of the trend CI
 #   Possible breach - projected by the central trend only
 #   Not breached    - otherwise
-lac_tiered <- function(trend, lac_past, T) {
+loac_tiered <- function(trend, loac_past, T) {
   if (is.null(trend) || is.na(trend$ann_pct)) {
-    return(list(status = if (isTRUE(lac_past)) "Breached" else NA_character_))
+    return(list(status = if (isTRUE(loac_past)) "Breached" else NA_character_))
   }
   central    <- (1 + trend$ann_pct   / 100)^T - 1
   optimistic <- (1 + trend$ci_hi_pct / 100)^T - 1
-  status <- if (isTRUE(lac_past) || optimistic <= -0.30) "Breached"
+  status <- if (isTRUE(loac_past) || optimistic <= -0.30) "Breached"
             else if (central <= -0.30) "Possible breach"
             else "Not breached"
   list(status = status)
@@ -522,8 +522,8 @@ for (sdef in SERIES_DEFS) {
   proj_end  <- CURRENT_YEAR + win_yrs
   current_N <- tail(cnt$Count, 1)
 
-  lac_obs <- lac_observed(cnt, win_yrs, current_N)
-  lac     <- lac_tiered(trend, lac_obs$breached, win_yrs)
+  loac_obs <- loac_observed(cnt, win_yrs, current_N)
+  loac    <- loac_tiered(trend, loac_obs$breached, win_yrs)
 
   # Columns shared by trend-only and PVA rows
   trend_cols <- data.frame(
@@ -545,10 +545,10 @@ for (sdef in SERIES_DEFS) {
     RW_agrees_status        = rw_status == fav_status,
     RW_same_direction       = rw_same_dir,
     Trend_diagnostic        = trend_diagnostic,
-    LAC_past_breached       = lac_obs$breached,
-    LAC_past_note           = lac_obs$note,
-    LAC_status              = lac$status,
-    LAC_breached            = lac$status == "Breached",
+    LOAC_past_breached      = loac_obs$breached,
+    LOAC_past_note          = loac_obs$note,
+    LOAC_status             = loac$status,
+    LOAC_breached           = loac$status == "Breached",
     stringsAsFactors        = FALSE
   )
 
@@ -566,7 +566,7 @@ for (sdef in SERIES_DEFS) {
       Assessment_yrs   = win_yrs,
       Projection_end   = proj_end,
       trend_cols,
-      LAC_span_yrs     = NA_integer_,
+      LOAC_span_yrs    = NA_integer_,
       stringsAsFactors = FALSE
     )
     next
@@ -632,7 +632,7 @@ for (sdef in SERIES_DEFS) {
         trend$ci_hi_pct - trend$ci_lo_pct, VALIDATION_MAX_CI_WIDTH))
     }
     # Common Tern had no breeding pairs in 2025, so a decline from current N
-    # means nothing. Its status rests on the trend and LAC.
+    # means nothing. Its status rests on the trend and LOAC.
     if (current_N == 0) {
       pva_status_note <- "Current N = 0 (extirpated/recolonising), projection from current N not applicable; status from Fav_status"
     }
@@ -667,7 +667,7 @@ for (sdef in SERIES_DEFS) {
       Assessment_yrs       = win_yrs,
       Projection_end       = proj_end,
       trend_cols,
-      LAC_span_yrs         = win_yrs,
+      LOAC_span_yrs        = win_yrs,
       sigma2_source        = if (!is.na(sigma2_slope) && sigma2_slope >= sigma2_vr)
                                "Count series, slope method (Holmes 2004)"
                              else "Vital-rate floor (slope method estimate lower)",
@@ -756,7 +756,7 @@ write_excel_csv(bind_rows(all_params),  file.path(out_dir, "pva_params_used.csv"
 summary_df %>%
   dplyr::select(Species, Series, Scenario, Headline, Validation, r, r_SE, sigma2,
                 Current_N, P_decline30, P_decline30_10yr, Fav_status, PVA_status,
-                RW_trend_status, LAC_status) %>%
+                RW_trend_status, LOAC_status) %>%
   as.data.frame() %>%
   print(width = 220)
 

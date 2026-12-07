@@ -1,4 +1,4 @@
-# fit_gam_mod(): modified version of rbms::fit_gam(), fitting the flight
+# fit_gam_mod(): Matt Lewis's modified version of rbms::fit_gam(), fitting the flight
 # curve GAM across all years. Called by get_nm_mod().
 fit_gam_mod <-
   function (dataset_y, NbrSample = NULL, GamFamily = "poisson",

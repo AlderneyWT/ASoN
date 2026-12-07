@@ -28,7 +28,7 @@ This adapts the rbms/UKBMS phenology index to monthly counts.
 4. A Poisson GLM of the site indices on year and site gives the collated index, the mean prediction per year. Sites are resampled 999 times for the 95% CI of each year.
 5. The trend is a linear model of the log index on year from 2021, when the current network of 7-10 sites began. Before that the sites surveyed changed from year to year. The annual % change and its 95% CI set the favourable status (see the [top-level README](../../README.md#favourable-status)).
 
-The LAC isn't assessed. The index isn't projected forward, and the 3-generation window goes back before the WeBS series starts.
+The LOAC isn't assessed. The index isn't projected forward, and the 3-generation window goes back before the WeBS series starts.
 
 ## Caveats
 

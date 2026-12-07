@@ -41,3 +41,7 @@ Packages: magrittr, dplyr, lubridate, mgcv, rbms (from GitHub, `remotes::install
 8. The multi-species indicator is the geometric mean of the species' indices, rescaled to 100 in the first year (BRCindicators method), with bootstrap CIs carried through from the species. It gets its own trend and status. Species with no year meeting the 3-site minimum are left out.
 
 The index method comes from [`rbms`](https://github.com/RetoSchmucki/rbms) (Schmucki et al.) and the UKBMS.
+
+## Credits
+
+`butterflies_analysis.R` is based on code by Matt Lewis, adapted by Leah Smith. The flight curve helpers (`flight_curve_mod.R`, `get_nm_mod.R`, `fit_gam_mod.R`) are Matt Lewis's modified versions of the `rbms` functions.

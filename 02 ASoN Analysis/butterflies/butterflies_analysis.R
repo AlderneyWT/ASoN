@@ -5,6 +5,9 @@
 # indicator (MSI). The MSI chart is Figure 1.
 # Reads data/butterflies_data_all.csv (not included). Outputs go to 300_outputs/.
 # Run from this folder, as it sources the helper files next to it.
+#
+# Based on trends_abundance_indices.R by Matt Lewis, which generalises the rbms
+# code for UKBMS transect data. Adapted by Leah Smith for ASoN 2026
 
 library(magrittr)
 library(dplyr)
